@@ -8,15 +8,31 @@ Typiquement, le game designer va construire des hiérarchies de GameObjects (en 
 # C. Positionnement dans la hiérarchie des objets du jeu
 _(chapitre à copier dans la page "Bonnes pratiques")_
 ## Positionnnement dans le reste de la hiérarchie
-* Les VarType sont à déclarer Rules -> VarTypes et à ranger par catégorie pour plus de lisibilité (en créant des objets vide qui servent de dossier)
+* Les VarType sont à déclarer Rules -> VarTypes.
+ * NB : Ne pas hésiter à créer des sous-folder de Rules -> VarTypes (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
 * Les scripts Beings s'attachent directement comme composant de l'objet du jeu qu'ils concernent.
-* Dans Rules -> Prefab (à renommer), il y a la définition des types d'objets standard du jeu. C'est ici qu'on répond à la question : qu'est-ce qui caractérise un personnage ou un groupe de personnage. C'est là qu'on doit agir s'il on veut créer une nouvelle caractéristique sur un objet du jeu. 
+* Dans Rules -> Prefab (à renommer), il y a la définition des types d'objets standard du jeu. C'est ici qu'on répond à la question : qu'est-ce qui caractérise un personnage ou un groupe de personnage. C'est là qu'on doit agir s'il on veut créer une nouvelle caractéristique sur un objet du jeu.
  * Quand on a fini de modifier un Prefab, il faut cliquer sur "Apply" en haut à droite de l'inspector pour appliquer ses modifications à tous les instances concernées du jeu (tous les personnages, tous les groupes de personnages, etc.)
  * ATTENTION : C'est le seul endroit où on doit s'autoriser à cliquer sur Apply, pour ne pas tout casser.
  * Si on veut annuler ses dernières modifications, on peut cliquer sur Revert.
+ * NB : Ne pas hésiter à créer des sous-folder de Rules -> Prefab (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
 * Dans Rules -> Generables, il y a des instances de prefab, ce sont des copies des Prefabs qui sont sensées être utilisées par les Generator, c'est ici qu'on est sensé assigner les valeurs par défaut
+ * ATTENTION : ne **JAMAIS** utiliser Apply ici, sous peine d'appliquer tout ce qui est spécifique à ce Generable à tous les autres objet liés au même Prefab.
+ * NB : Ne pas hésiter à créer des sous-folder de Rules -> Prefab (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
+* Les Generators sont placés dans Rules->Generator. On doit créer un GameObject par Generator.
+ * NB : Ne pas hésiter à créer des sous-folder de Rules->Generator  (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
 ## Organisation des objets de Gameplay les uns par rapport aux autres
 * Les Group doivent avoir un objet fils vide "GroupComposition" qui sert de dossier pour ranger tous les Characters du groupe.
+* Chaque container est à créer comme composant d'un game object fils du Being auquel il est attaché.
+ * NB : Ne pas hésiter à créer des sous-folder (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
+ * NB: Ne pas oublier d'attacher le container à son Being père
+ * NB: Donner des noms bien clairs à chaque container
+* Chaque _Value_ (_Variable_ ou _Statistic_) est à créer comme composant d'un game object fils du _Container_ à laquelle elle est attachée
+ * NB: Les noms des value sont directement utilisées dans les formules : leur donner au maximum des noms clairs, concis et sans espace
+ * NB : Comme on y accède sous la forme [being].[value] , les noms des value doivent être unique pour un même Being. Un message d'erreur est lancé au démarrage sinon.
+
+
+ 
 
 # D. Explication de chaque objet manipulés
 Ceci est la liste des objets utilisables, rangés par type.
