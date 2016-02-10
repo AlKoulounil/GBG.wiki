@@ -1,7 +1,24 @@
 # A. Description
 Le système de Gameplay a pour but de permettre la manipulation d'une bonne part des règles du jeu directement dans l'éditeur Unity sans avoir à chaque fois à modifier du code.
 
-# B. Objets manipulés
+# B. Création dans l'éditeur Unity
+Chacun des types d'objets précédemment cités est un script, que l'on trouve dans l'éditeur Unity quand on click sur le "Add Component" d'un Game object. Ils sont tous dans le dossier Script, suivi du nom du sous-dossier (qui correspond au namespace dans le code). Par exemple, Character est dans Script->Beings->Character.
+Typiquement, le game designer va construire des hiérarchies de GameObjects (en cliquant droit quelque part dans la hiérarchie et faisant auxquels il associera 0, 1, ou plusieurs components
+
+# C. Positionnement dans la hiérarchie des objets du jeu
+_(chapitre à copier dans la page "Bonnes pratiques")_
+## Positionnnement dans le reste de la hiérarchie
+* Les VarType sont à déclarer Rules -> VarTypes et à ranger par catégorie pour plus de lisibilité (en créant des objets vide qui servent de dossier)
+* Les scripts Beings s'attachent directement comme composant de l'objet du jeu qu'ils concernent.
+* Dans Rules -> Prefab (à renommer), il y a la définition des types d'objets standard du jeu. C'est ici qu'on répond à la question : qu'est-ce qui caractérise un personnage ou un groupe de personnage. C'est là qu'on doit agir s'il on veut créer une nouvelle caractéristique sur un objet du jeu. 
+ * Quand on a fini de modifier un Prefab, il faut cliquer sur "Apply" en haut à droite de l'inspector pour appliquer ses modifications à tous les instances concernées du jeu (tous les personnages, tous les groupes de personnages, etc.)
+ * ATTENTION : C'est le seul endroit où on doit s'autoriser à cliquer sur Apply, pour ne pas tout casser.
+ * Si on veut annuler ses dernières modifications, on peut cliquer sur Revert.
+* Dans Rules -> Generables, il y a des instances de prefab, ce sont des copies des Prefabs qui sont sensées être utilisées par les Generator, c'est ici qu'on est sensé assigner les valeurs par défaut
+## Organisation des objets de Gameplay les uns par rapport aux autres
+* Les Group doivent avoir un objet fils vide "GroupComposition" qui sert de dossier pour ranger tous les Characters du groupe.
+
+# D. Explication de chaque objet manipulés
 Ceci est la liste des objets utilisables, rangés par type.
 ## 1. Beings
 Les _Beings_ sont les objets qui existent "physiquement", typiquement ceux qui sont susceptibles d'apparaitre sur la carte du jeu.
@@ -28,10 +45,6 @@ Chaque _Being_ peut avoir plusieurs _Container_, ce sont les différentes catég
 ### 6b. Random
 ## 7. Generators
 
-# C. Création dans l'éditeur Unity
-Chacun des types d'objets précédemment cités est un script, que l'on trouve dans l'éditeur Unity quand on click sur le "Add Component" d'un Game object. Ils sont tous dans le dossier Script, suivi du nom du sous-dossier (qui correspond au namespace dans le code). Par exemple, Character est dans Script->Beings->Character.
-
-
-# D. Positionnement dans la hiérarchie des objets du jeu
+* 
 
 # E. Formules
