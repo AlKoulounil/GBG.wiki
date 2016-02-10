@@ -21,6 +21,7 @@ _(chapitre à copier dans la page "Bonnes pratiques")_
  * NB : Ne pas hésiter à créer des sous-folder de Rules -> Prefab (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
 * Les Generators sont placés dans Rules->Generator. On doit créer un GameObject par Generator.
  * NB : Ne pas hésiter à créer des sous-folder de Rules->Generator  (en créant des game objects vide qui servent de dossier), si on commence à en avoir beaucoup.
+
 ## Organisation des objets de Gameplay les uns par rapport aux autres
 * Les Group doivent avoir un objet fils vide "GroupComposition" qui sert de dossier pour ranger tous les Characters du groupe.
 * Chaque container est à créer comme composant d'un game object fils du Being auquel il est attaché.
