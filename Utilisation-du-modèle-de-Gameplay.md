@@ -25,7 +25,8 @@ _(chapitre à copier dans la page "Bonnes pratiques")_
 * Chaque _Container_ est à créer comme composant d'un game object fils du Being auquel il est attaché.
  * NB: Ne pas oublier d'attacher le container à son Being père
  * NB: Donner des noms bien clairs à chaque container
-* Chaque _Value_ (_Variable_ ou _Statistic_) est à créer comme composant d'un game object fils du _Container_ à laquelle elle est attachée
+* Chaque _Value_ (_Variable_ ou _Statistic_) est à créer comme composant d'un game object fils du _Container_ à laquelle elle est attachée.
+ * En principe, on essaiera de créer une seule value par game object.
  * NB: Les noms des value sont directement utilisées dans les formules : leur donner au maximum des noms clairs, concis et sans espace
  * NB : Comme on y accède sous la forme [being].[value] , les noms des value doivent être unique pour un même Being. Un message d'erreur est lancé au démarrage sinon.
 * Les _Trigger_, _Condition_ et _Effect_ sont à placer comme composant d'un même Game Object, fils d'un Container.
@@ -44,8 +45,9 @@ Ce sont des groupes de personnages dans le jeu. Chaque groupe contient de 1 à p
 ## 2. Containers
 Chaque _Being_ peut avoir plusieurs _Container_, ce sont les différentes catégories de choses qui le caractérisent ou qu'il possèdent. Exemple de _Container_: Inventaire, fiche de caracs, système de traits, Ensemble des désirs, etc.
 ## 3. Values
-Chaque _Container_ peut avoir plusieurs _Value_.
+Chaque _Container_ sert à contenir des _Value_. Ce sont l'ensemble des objets qui ont un nom utilisable dans les _Formula_.
 ### 3a. Variables
+Les objets "Variables"
 ### 3b. Statistics
 ## 4. Triggers
 ### 4a. Daily
