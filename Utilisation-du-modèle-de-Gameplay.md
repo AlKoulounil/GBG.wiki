@@ -8,7 +8,6 @@ Typiquement, le game designer va construire des hiérarchies de GameObjects (en 
 # C. Positionnement dans la hiérarchie des objets du jeu
 _(chapitre à copier dans la page "Bonnes pratiques")_
 ## Positionnnement dans le reste de la hiérarchie
-* Les VarType sont à déclarer Rules -> VarTypes.
 * Les scripts Beings s'attachent directement comme composant de l'objet du jeu qu'ils concernent.
 * Dans Rules -> Prefab (à renommer), il y a la définition des types d'objets standard du jeu. C'est ici qu'on répond à la question : qu'est-ce qui caractérise un personnage ou un groupe de personnage. C'est là qu'on doit agir s'il on veut créer une nouvelle caractéristique sur un objet du jeu.
  * Quand on a fini de modifier un Prefab, il faut cliquer sur "Apply" en haut à droite de l'inspector pour appliquer ses modifications à tous les instances concernées du jeu (tous les personnages, tous les groupes de personnages, etc.)
