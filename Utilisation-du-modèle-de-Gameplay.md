@@ -19,10 +19,9 @@ _(chapitre à copier dans la page "Bonnes pratiques")_
 * Les Generators sont placés dans Rules->Generator. On doit créer un GameObject par Generator.
 
 ## Organisation des objets de Gameplay les uns par rapport aux autres
-* Ne pas hésiter à créer des sous-folder en créant des game objects vide qui servent de dossier, si on commence à avoir beaucoup de Game Object fils pour un Game object donné. Dans tout le reste de cette page, quand on parle des fils d'un Game object, cela inclu égalemetn tout ses petit-fils, arrière petit-fils, etc.
+* Ne pas hésiter à créer des sous-folder en créant des game objects vide qui servent de dossier, si on commence à avoir beaucoup de Game Object fils pour un Game object donné. Dans tout le reste de cette page, quand on parle des fils d'un Game object, cela inclut également tout ses petit-fils, arrière petit-fils, etc.
 * Les _Group_ doivent avoir un objet fils vide "GroupComposition" qui sert de dossier pour ranger tous les Characters du groupe.
 * Chaque _Container_ est à créer comme composant d'un game object fils du Being auquel il est attaché.
- * NB: Ne pas oublier d'attacher le container à son Being père
  * NB: Donner des noms bien clairs à chaque container
 * Chaque _Value_ (_Variable_ ou _Statistic_) est à créer comme composant d'un game object fils du _Container_ à laquelle elle est attachée.
  * En principe, on essaiera de créer une seule value par game object.
